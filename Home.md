@@ -21,17 +21,17 @@ Tested on Aleph versions 18, 20, 22
 
 ### Download and Copy files
 
-    * Download a pack of scripts and images from [http://aleph.osu.cz/autocomplete/aleph_opac_autocomplete.tgz](http://aleph.osu.cz/autocomplete/aleph_opac_autocomplete.tgz)
-    * Create a directory somewhere on server, let’s call it “autocomplete”
-    * Copy (unpack) the packet to that directory. It should now contain files & dirs:
+* Download a pack of scripts and images from [http://aleph.osu.cz/autocomplete/aleph_opac_autocomplete.tgz](http://aleph.osu.cz/autocomplete/aleph_opac_autocomplete.tgz)
+* Create a directory somewhere on server, let’s call it “autocomplete”
+* Copy (unpack) the packet to that directory. It should now contain files & dirs:
     _autocomplete.conf_ - configuration
     _autocomplete.pl_   autocomplete.cgi – two front-end server-side scripts
     _autocomplete_init.pl_  - back-end script for create/actualize the ora table
 
 * oracle_text.howto – human instruction from implementing Oracle text
-_./htdocs/autocomplete/ bsn.AutoSuggest_c_2.0mat.js_ – JavaScript for opac
-_./htdocs/autocomplete/bsn.autosuggest_inquisitor.cs_s – css styles
-._/htdocs/autocomplete/bsn_img/*.gif_ – 9 images for display in opac, mostly round corners
+`./htdocs/autocomplete/ bsn.AutoSuggest_c_2.0mat.js` – JavaScript for opac
+`./htdocs/autocomplete/bsn.autosuggest_inquisitor.css` – css styles
+`./htdocs/autocomplete/bsn_img/*.gif` – 9 images for display in opac, mostly round corners
 
     *  Move (or copy) _autocomplete.cg_i to a place (dir) accessible and set for cgi www scripts, according to Apache settings.
     * Move (or copy) the /htdocs/autocomplete contents to your $htdocs/autocomplete directory (create new autocomplete dir under $htdocs)
