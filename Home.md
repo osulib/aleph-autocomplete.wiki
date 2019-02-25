@@ -33,32 +33,32 @@ Tested on Aleph versions 18, 20, 22
 `./htdocs/autocomplete/bsn.autosuggest_inquisitor.css` – css styles
 `./htdocs/autocomplete/bsn_img/*.gif` – 9 images for display in opac, mostly round corners
 
-    *  Move (or copy) _autocomplete.cg_i to a place (dir) accessible and set for cgi www scripts, according to Apache settings.
-    * Move (or copy) the /htdocs/autocomplete contents to your $htdocs/autocomplete directory (create new autocomplete dir under $htdocs)
+    *  Move (or copy) `autocomplete.cgi` to a place (dir) accessible and set for cgi www scripts, according to Apache settings.
+    * Move (or copy) the `/htdocs/autocomplete` contents to your `$htdocs/autocomplete` directory (create new autocomplete dir under $htdocs)
 
 ### Set parameters for perl scripts
 
-    Edit _autocomplete.conf_ with general settings for both perl scripts. Change the actual settings according to your server and Aleph.
+Edit `autocomplete.conf` with general settings for both perl scripts. Change the actual settings according to your server and Aleph.
 
-_bib_base + bib_base_password_ = name of your BIB Aleph base and password to Oracle for this user; in lower case
-_sid_ = your Oracle hostname and SID. Example: 'dbi:Oracle:host=localhost;sid=aleph22' (note: SID might be get from env variable by @> echo $ORACLE_SID  )
-_tablespace4tables_ = Oracle tablespace where new table autocomplete2 will be created. The default tablespace for tables for Aleph is "ts0"
-_acc_indexes2suggest_ = 3-char codes of Aleph ACC headings according to tab01.lng. Here choose headings to be used in suggestions. Delimited by comma.
-_subfields2remove_ = MARC subfields that will be removed from ACC headings for suggestions. According to Marc21, the 6XX subfields 2,7 might be removed as containing the dictionary/base code and ID for authorities links.
-_admin_mail_ = where errors will be reported
-_alephe_scratch_ = path to $alephe_scratch dir, but without aleph env variable $alephe_scratch, because the front-end perl is run as Linux root user (from Apache). like: '/exlibris/aleph/uXX_X/alephe/scratch'
+`bib_base + bib_base_password` = name of your BIB Aleph base and password to Oracle for this user; in lower case
+`sid` = your Oracle hostname and SID. Example: 'dbi:Oracle:host=localhost;sid=aleph22' (note: SID might be get from env variable by @> echo $ORACLE_SID  )
+`tablespace4tables` = Oracle tablespace where new table autocomplete2 will be created. The default tablespace for tables for Aleph is "ts0"
+`acc_indexes2suggest` = 3-char codes of Aleph ACC headings according to tab01.lng. Here choose headings to be used in suggestions. Delimited by comma.
+`subfields2remove` = MARC subfields that will be removed from ACC headings for suggestions. According to Marc21, the 6XX subfields 2,7 might be removed as containing the dictionary/base code and ID for authorities links.
+`admin_mail` = where errors will be reported
+`alephe_scratch` = path to $alephe_scratch dir, but without aleph env variable $alephe_scratch, because the front-end perl is run as Linux root user (from Apache). like: '/exlibris/aleph/uXX_X/alephe/scratch'
 
 ### Set parameters for cgi script
 
-Edit _autocomplete.cgi_ and set variables – paths at the beginning of the script:
+Edit `autocomplete.cgi` and set variables – paths at the beginning of the script:
 
-_set alephe_scratch="/exlibris/aleph/u22_1/alephe/scratch"_
+`set alephe_scratch="/exlibris/aleph/u22_1/alephe/scratch"`
 Path to alephe-scratch dir. Do not use aleph env variables like $alephe_scratch, this script is run as linux root
 
-_set autocomplete_dir="/exlibris/aleph/matyas/autocomplete/"_
+`set autocomplete_dir="..../autocomplete/"`
 Path, where autocomplete perl scripts are stored.
 
-_set perl_location="/exlibris/aleph/a22_1/product/local/perl/bin/perl"_
+`set perl_location="/exlibris/aleph/a22_1/product/local/perl/bin/perl"`
 Path and file to Aleph Perl. We recommend using Perl distributed with Aleph instead of the Linux one, since it contains all desired Perl modules for the script.
 
 ### Set Oracle text
@@ -74,9 +74,9 @@ Add links to JavaScript and CSS within `<head>` section.
     <script type="text/JavaScript" src="/autocomplete/bsn.AutoSuggest_c_2.0mat.js"></script>
 #### find-b-head
 Add attributes  `id="input_request"`  and `autocomplete=”off”` to the  main input text tag in the search form:
-    <input  name="request" id="input_request" autocomplete=”off”  […]>
+    `<input  name="request" id="input_request" autocomplete=”off”  […]>`
 Add the following JavaScript after the <form> section (after closing </form>):
-    <script type="text/JavaScript">
+`    <script type="text/JavaScript">
           var options = {
                       script: "/cgi-bin/autocomplete.cgi?",
                       varname: "phr2sug",
@@ -85,7 +85,7 @@ Add the following JavaScript after the <form> section (after closing </form>):
                       };
           var as = new AutoSuggest('input_request', options);
     </script>
-
+`
 Change the value of script:..... with your actual URL path to the cgi script
 
 If you use another id for <input> element, you must change the value „input_request“ in the last script line defining „as“ variable.
@@ -102,13 +102,13 @@ If you use another id for <input> element, you must change the value „input_re
 When tested, this new table+indexes required 16MB space for each 100.000 rows taken from z01 - ACC headings. The execution of the script took about 1 minute for approx. 750.000 processed ACC headings.
 
 You can run it now (it does not lock the BIB base), but set also regular execution.  We recommend everyday/night schedule using Aleph `job_list`, like:
-    WW 22:50:00 N autocomplete_init    /...../autocomplete/autocomplete_init.pl
+ `   WW 22:50:00 N autocomplete_init    /...../autocomplete/autocomplete_init.pl`
  
 ## Workflow of the front-end script
 1. html OPAC templates find-b* + JavaScript bsn.AutoSuggest_c_2.0mat.js
    _asynchronous xmlHTTPRequest  - with the text typed by user to the input search tag_
 2. autocomplete.cgi
-   _$alephe_scratch/autocomplete.tmp  - with the text to be autocompleted_
+  _$alephe_scratch/autocomplete.tmp  - with the text to be autocompleted_
 3. autocomplete.pl
    _query to Oracle autocomplete2 table using like function and Oracle Text_
 4. autocomplete.pl
